@@ -40,12 +40,15 @@ static uint8_t reverse_4bit_table[] = {
 /* clang-format on */
 
 static uint8_t reverse_byte(uint8_t val) {
-  return (reverse_4bit_table[val & 0xF] << 4) | reverse_4bit_table[val >> 4];
+  return (uint8_t)((reverse_4bit_table[val & 0xF] << 4) |
+                   reverse_4bit_table[val >> 4]);
 }
 
 static uint32_t reverse_uint32(uint32_t val) {
-  return (reverse_byte(val) << 24) | (reverse_byte(val >> 8) << 16) |
-         (reverse_byte(val >> 16) << 8) | reverse_byte(val >> 24);
+  return (reverse_byte((uint8_t)val) << 24) |
+         (reverse_byte((uint8_t)(val >> 8)) << 16) |
+         (reverse_byte((uint8_t)(val >> 16)) << 8) |
+         reverse_byte((uint8_t)(val >> 24));
 }
 
 uint32_t avb_crc32(const uint8_t* buf, size_t size) {
