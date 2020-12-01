@@ -57,7 +57,7 @@ static void sha512(const uint8_t* data,
 
 /* Computes the SHA256 |hash| of a NUL-terminated |str|. */
 static void sha256_str(const char* str, uint8_t hash[AVB_SHA256_DIGEST_SIZE]) {
-  sha256((const uint8_t*)str, avb_strlen(str), hash);
+  sha256((const uint8_t*)str, (uint32_t)avb_strlen(str), hash);
 }
 
 /* Verifies structure and |expected_hash| of permanent |attributes|. */

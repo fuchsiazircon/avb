@@ -29,7 +29,7 @@
 uint16_t avb_be16toh(uint16_t in) {
   uint8_t* d = (uint8_t*)&in;
   uint16_t ret;
-  ret = ((uint16_t)d[0]) << 8;
+  ret = (uint16_t)(((uint16_t)d[0]) << 8);
   ret |= ((uint16_t)d[1]);
   return ret;
 }
@@ -460,7 +460,7 @@ size_t avb_uint64_to_base10(uint64_t value,
   size_t n, num_digits;
 
   for (num_digits = 0; num_digits < AVB_MAX_DIGITS_UINT64 - 1;) {
-    rev_digits[num_digits++] = avb_div_by_10(&value) + '0';
+    rev_digits[num_digits++] = (uint8_t)avb_div_by_10(&value) + '0';
     if (value == 0) {
       break;
     }
