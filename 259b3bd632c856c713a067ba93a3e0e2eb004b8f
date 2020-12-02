@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5bec9f_8f6d1790",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 47388
+      },
+      "writtenOn": "2020-12-02T00:33:33Z",
+      "side": 1,
+      "message": "Need to fix a number of type conversion to pass compilation.",
+      "revId": "259b3bd632c856c713a067ba93a3e0e2eb004b8f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
