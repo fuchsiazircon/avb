@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2be80791_4a0154e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 47388
+      },
+      "writtenOn": "2020-12-02T19:28:31Z",
+      "side": 1,
+      "message": "It\u0027s not fuchsia-specific. I revert the fix the instead add the compiler flag.",
+      "parentUuid": "35ae18ee_8509f277",
+      "revId": "259b3bd632c856c713a067ba93a3e0e2eb004b8f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a22abe24_9748a17a",
         "filename": "BUILD.gn",
         "patchSetId": 4
@@ -49,6 +67,30 @@
       "writtenOn": "2020-12-02T17:06:06Z",
       "side": 1,
       "message": "I\u0027m assuming we\u0027re using |public| rather than |sdk_headers| (as listed at http://cs/fuchsia/fuchsia-mirror/build/unification/zx_library.gni?l\u003d79) because |sdk_headers| requires headers to live in an include/ subdir?\n\nIf this is the case, let\u0027s add a quick comment here as well. I\u0027m not totally sure this is a supported usage since it\u0027s not explicitly stated in zx_library, so a comment will help someone figure out what happened later if zx_library is changed and this breaks.",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "259b3bd632c856c713a067ba93a3e0e2eb004b8f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a3f28bb_cbdde0cf",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 47388
+      },
+      "writtenOn": "2020-12-02T19:28:31Z",
+      "side": 1,
+      "message": "Done. Added a comment to explain why we use public directly.",
+      "parentUuid": "a22abe24_9748a17a",
       "range": {
         "startLine": 11,
         "startChar": 2,
@@ -72,6 +114,30 @@
       "writtenOn": "2020-12-02T17:06:06Z",
       "side": 1,
       "message": "IIUC this is just the set of files that we need to expose for users to #include, so we should be able to move a lot of these to the |sources| section instead - for example http://cs/fuchsia/third_party/android/platform/external/avb/libavb/avb_crypto.h?l\u003d26, which is never meant to be included directly.\n\nThe smaller we can make this |public| section, the less API surface we have to expose, which gives us a lot more flexibility to change some of these files without requiring an API change.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "259b3bd632c856c713a067ba93a3e0e2eb004b8f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90a8ee19_2cd856cf",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 47388
+      },
+      "writtenOn": "2020-12-02T19:28:31Z",
+      "side": 1,
+      "message": "Done. Now public only keeps libavb.h and libavb_atx.h. All other headers are moved to the |sources| section.",
+      "parentUuid": "5e140883_f7f74cda",
       "range": {
         "startLine": 11,
         "startChar": 0,
