@@ -16,6 +16,70 @@
       "message": "Need to fix a number of type conversion to pass compilation.",
       "revId": "259b3bd632c856c713a067ba93a3e0e2eb004b8f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35ae18ee_8509f277",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31786
+      },
+      "writtenOn": "2020-12-02T17:06:06Z",
+      "side": 1,
+      "message": "Can you tell what compiler flag is causing these errors?\n\nIf it\u0027s a widely-used compiler flag, it would be best to make these fixes upstream instead. If it seems pretty Fuchsia-specific though, it\u0027s probably OK to make the changes here.",
+      "parentUuid": "9f5bec9f_8f6d1790",
+      "revId": "259b3bd632c856c713a067ba93a3e0e2eb004b8f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a22abe24_9748a17a",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 31786
+      },
+      "writtenOn": "2020-12-02T17:06:06Z",
+      "side": 1,
+      "message": "I\u0027m assuming we\u0027re using |public| rather than |sdk_headers| (as listed at http://cs/fuchsia/fuchsia-mirror/build/unification/zx_library.gni?l\u003d79) because |sdk_headers| requires headers to live in an include/ subdir?\n\nIf this is the case, let\u0027s add a quick comment here as well. I\u0027m not totally sure this is a supported usage since it\u0027s not explicitly stated in zx_library, so a comment will help someone figure out what happened later if zx_library is changed and this breaks.",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "259b3bd632c856c713a067ba93a3e0e2eb004b8f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e140883_f7f74cda",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 31786
+      },
+      "writtenOn": "2020-12-02T17:06:06Z",
+      "side": 1,
+      "message": "IIUC this is just the set of files that we need to expose for users to #include, so we should be able to move a lot of these to the |sources| section instead - for example http://cs/fuchsia/third_party/android/platform/external/avb/libavb/avb_crypto.h?l\u003d26, which is never meant to be included directly.\n\nThe smaller we can make this |public| section, the less API surface we have to expose, which gives us a lot more flexibility to change some of these files without requiring an API change.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "259b3bd632c856c713a067ba93a3e0e2eb004b8f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
