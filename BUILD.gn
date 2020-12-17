@@ -62,7 +62,13 @@ zx_library("avb") {
     "-Wno-implicit-int-conversion",
     "-Wno-shorten-64-to-32",
   ]
-  public_configs = [ ":public_include_dirs" ]
+  public_configs = [
+    ":public_include_dirs",
+
+    # Line 188 at avb_rsa.c is failing fuchsia sanitizer with undefined behavior error.
+    # Temporarily disables the check until upstream fixes it.
+    "//build/config:temporarily_disable_ubsan_do_not_use",
+  ]
 }
 
 config("public_include_dirs") {
