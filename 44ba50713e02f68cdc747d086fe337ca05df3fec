@@ -70,6 +70,30 @@
       },
       "revId": "44ba50713e02f68cdc747d086fe337ca05df3fec",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "737cf331_d6bd0880",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 47388
+      },
+      "writtenOn": "2020-12-17T18:18:55Z",
+      "side": 1,
+      "message": "Done. Yeah, having a stricter test is better in the long run.",
+      "parentUuid": "418c84e1_65f526b5",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 61
+      },
+      "revId": "44ba50713e02f68cdc747d086fe337ca05df3fec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
