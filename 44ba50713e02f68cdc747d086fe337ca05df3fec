@@ -46,6 +46,30 @@
       },
       "revId": "44ba50713e02f68cdc747d086fe337ca05df3fec",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "418c84e1_65f526b5",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 31786
+      },
+      "writtenOn": "2020-12-17T17:54:32Z",
+      "side": 1,
+      "message": "Yeah I think in this case we can just fix it locally.\n\nIn cases where there\u0027s no real downside to fixing it in the BUILD file that\u0027s preferred just to avoid having any merge conflicts in the future, but I think here introducing a small merge conflict we\u0027ll have to resolve is better than using a label with \"do_not_use\" in the name :)",
+      "parentUuid": "ba229a9f_27f4d3e8",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 61
+      },
+      "revId": "44ba50713e02f68cdc747d086fe337ca05df3fec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
