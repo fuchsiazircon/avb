@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8618e013_be0e1285",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 31786
+      },
+      "writtenOn": "2020-12-17T17:31:46Z",
+      "side": 1,
+      "message": "What is the problem with that line, is it easy enough that we could fix it directly in source in the short-term, and then next time we pull from upstream it\u0027ll overwrite our local fix with the proper upstream fix?",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 61
+      },
+      "revId": "44ba50713e02f68cdc747d086fe337ca05df3fec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
