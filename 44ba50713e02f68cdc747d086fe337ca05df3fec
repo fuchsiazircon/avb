@@ -22,6 +22,30 @@
       },
       "revId": "44ba50713e02f68cdc747d086fe337ca05df3fec",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba229a9f_27f4d3e8",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 47388
+      },
+      "writtenOn": "2020-12-17T17:46:43Z",
+      "side": 1,
+      "message": "The problematic line is \n\nuint32_t tmp \u003d (((uint32_t)inout[((key-\u003elen - 1 - i) * 4) + 0]) \u003c\u003c 24) |\n\nThe error message is \n\n\"../../third_party/android/platform/external/avb/libavb/avb_rsa.c:188:57: runtime error: left shift of 157 by 24 places cannot be represented in type \u0027int\u0027\"\n\nYeah, we can do a explicit type cast here to fix the error, i.e.:\n\nuint32_t tmp \u003d (((uint32_t)inout[((key-\u003elen - 1 - i) * 4) + 0]) \u003c\u003c 24) |\n\nShall we fix it?",
+      "parentUuid": "8618e013_be0e1285",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 61
+      },
+      "revId": "44ba50713e02f68cdc747d086fe337ca05df3fec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
