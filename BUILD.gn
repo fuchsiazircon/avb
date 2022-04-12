@@ -61,6 +61,7 @@ zx_library("avb") {
     "-DAVB_COMPILATION",
     "-Wno-implicit-int-conversion",
     "-Wno-shorten-64-to-32",
+    "-Wno-strict-prototypes",
   ]
   public_configs = [ ":public_include_dirs" ]
 }
