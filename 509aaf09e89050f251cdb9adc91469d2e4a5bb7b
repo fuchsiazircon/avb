@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bbe5075_fe314119",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31786
+      },
+      "writtenOn": "2022-06-21T21:29:23Z",
+      "side": 1,
+      "message": "Since this is a 3P dependency, it should stay as close to upstream as possible - if you think it makes sense to upstream EFI support that might be cool, but it should probably not be Fuchsia-specific (e.g. no physboot and use the raw UEFI calls for things like memory allocation and memcpy/memset instead of Fuchsia C/C++ wrappers).\n\nAlternatively, I would probably just implement these sysdeps in the new UEFI booter instead, so they can stay local to our project and we don\u0027t need to worry about modifying upstream.",
+      "revId": "509aaf09e89050f251cdb9adc91469d2e4a5bb7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
