@@ -3,20 +3,8 @@
 # found in the LICENSE file.
 
 import("//build/zircon/zx_library.gni")
-import("//third_party/android/platform/external/avb/sysdeps.gni")
 
-# SDK library.
-zx_library("avb") {
-  sdk_publishable = true
-  sdk = "source"
-
-  # Headers of this library live with the source directly instead of in
-  # a "include" folder. Therefore we use |public| directly to specify the
-  # paths of the public header files.
-  public = [
-    "libavb/libavb.h",
-    "libavb_atx/libavb_atx.h",
-  ]
+common_vars = {
   sources = [
     "libavb/avb_chain_partition_descriptor.c",
     "libavb/avb_chain_partition_descriptor.h",
@@ -58,21 +46,54 @@ zx_library("avb") {
     "libavb_atx/avb_atx_validate.h",
   ]
 
-  if (use_posix_libavb_sysdeps) {
-    sources += [ "libavb/avb_sysdeps_posix.c" ]
-  } else {
-    # Allow avb_sysdeps.h to be included since depending targets will need to implement
-    # them.
-    public += [ "libavb/avb_sysdeps.h" ]
-  }
-
   cflags_c = [
     "-DAVB_COMPILATION",
     "-Wno-implicit-int-conversion",
     "-Wno-shorten-64-to-32",
     "-Wno-strict-prototypes",
   ]
+
+  # Headers of this library live with the source directly instead of in
+  # a "include" folder. Therefore we use |public| directly to specify the
+  # paths of the public header files.
+  public = [
+    "libavb/libavb.h",
+    "libavb_atx/libavb_atx.h",
+  ]
+
   public_configs = [ ":public_include_dirs" ]
+}
+
+# SDK library.
+zx_library("avb") {
+  sdk_publishable = true
+  sdk = "source"
+
+  forward_variables_from(common_vars, "*")
+
+  # For publishable avb sdk target, add the posix implementation as a reference
+  sources += [ "libavb/avb_sysdeps_posix.c" ]
+}
+
+# A target for posix implementation for avb sysdeps.
+source_set("sysdeps-posix") {
+  sources = [ "libavb/avb_sysdeps_posix.c" ]
+  cflags_c = [ "-DAVB_COMPILATION" ]
+}
+
+# A library target for in-tree use. Sysdeps implementation is not given and
+# need to be provided by the final executable target or the toolchain.
+source_set("lib") {
+  forward_variables_from(common_vars, "*")
+  public += [ "libavb/avb_sysdeps.h" ]
+
+  deps = []
+  if (is_kernel) {
+    deps += [
+      "//zircon/kernel/lib/ktl",
+      "//zircon/kernel/lib/libc"
+    ]
+  }
 }
 
 config("public_include_dirs") {
