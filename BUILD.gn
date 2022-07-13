@@ -79,6 +79,10 @@ zx_library("avb") {
 source_set("sysdeps-posix") {
   sources = [ "libavb/avb_sysdeps_posix.c" ]
   cflags_c = [ "-DAVB_COMPILATION" ]
+
+  if (is_kernel) {
+    public_deps = [ "//zircon/kernel/lib/libc" ]
+  }
 }
 
 # A library target for in-tree use. Sysdeps implementation is not given and
