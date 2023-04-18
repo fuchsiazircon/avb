@@ -40,10 +40,12 @@ common_vars = {
     "libavb/avb_vbmeta_image.h",
     "libavb/avb_version.c",
     "libavb/avb_version.h",
+    "libavb/libavb.h",
     "libavb_atx/avb_atx_ops.h",
     "libavb_atx/avb_atx_types.h",
     "libavb_atx/avb_atx_validate.c",
     "libavb_atx/avb_atx_validate.h",
+    "libavb_atx/libavb_atx.h",
   ]
 
   cflags_c = [
@@ -57,8 +59,12 @@ common_vars = {
   # a "include" folder. Therefore we use |public| directly to specify the
   # paths of the public header files.
   public = [
-    "libavb/libavb.h",
-    "libavb_atx/libavb_atx.h",
+    "include/libavb/avb_rsa.h",
+    "include/libavb/avb_sha.h",
+    "include/libavb/avb_sysdeps.h",
+    "include/libavb/avb_util.h",
+    "include/libavb/libavb.h",
+    "include/libavb_atx/libavb_atx.h",
   ]
 
   public_configs = [ ":public_include_dirs" ]
@@ -93,5 +99,5 @@ source_set("lib") {
 }
 
 config("public_include_dirs") {
-  include_dirs = [ "." ]
+  include_dirs = [ "include" ]
 }
