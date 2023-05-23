@@ -51,7 +51,6 @@ AVB_VBMETA_IMAGE_FLAGS_HASHTREE_DISABLED = 1
 # Configuration for enabling logging of calls to avbtool.
 AVB_INVOCATION_LOGFILE = os.environ.get('AVB_INVOCATION_LOGFILE')
 
-
 class AvbError(Exception):
   """Application-specific errors.
 
@@ -2394,6 +2393,7 @@ class Avb(object):
       atx: If True, show information about Android Things eXtension (ATX).
     """
     image = ImageHandler(image_filename, read_only=True)
+    print(f"avbtool: got image: {image}", file=sys.stderr)
     o = output
     (footer, header, descriptors, image_size) = self._parse_image(image)
 
@@ -4855,6 +4855,7 @@ class AvbTool(object):
 
 if __name__ == '__main__':
   if AVB_INVOCATION_LOGFILE:
+    print(f"avbtool: writing to log file {AVB_INVOCATION_LOGFILE}", file=sys.stderr)
     with open(AVB_INVOCATION_LOGFILE, 'a') as log:
       log.write(' '.join(sys.argv))
       log.write('\n')
