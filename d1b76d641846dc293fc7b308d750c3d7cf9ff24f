@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd942470_e04ab6d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 29774
+      },
+      "writtenOn": "2025-07-15T22:47:29Z",
+      "side": 1,
+      "message": "PTAL. We need to suppress these diagnostics to roll the next toolchain after changes to clang now warn about this code.",
+      "revId": "d1b76d641846dc293fc7b308d750c3d7cf9ff24f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
