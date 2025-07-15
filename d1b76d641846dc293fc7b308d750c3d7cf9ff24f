@@ -16,6 +16,23 @@
       "message": "PTAL. We need to suppress these diagnostics to roll the next toolchain after changes to clang now warn about this code.",
       "revId": "d1b76d641846dc293fc7b308d750c3d7cf9ff24f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19769b90_b90ce18f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31808
+      },
+      "writtenOn": "2025-07-15T23:25:37Z",
+      "side": 1,
+      "message": "This is fine for an immediate fix but we should also fix the problem upstream and then remove this. Is there a bug for the follow-up? +dpursell FYI",
+      "revId": "d1b76d641846dc293fc7b308d750c3d7cf9ff24f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
