@@ -53,6 +53,7 @@ common_vars = {
     "-Wno-implicit-int-conversion",
     "-Wno-shorten-64-to-32",
     "-Wno-strict-prototypes",
+    "-Wno-sometimes-uninitialized"
   ]
 
   public = [
