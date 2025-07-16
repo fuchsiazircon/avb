@@ -33,6 +33,24 @@
       "message": "Should we apply the fix?",
       "revId": "ca7642716fd4da6eef05e9e8b275092780f4f1b3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "720129aa_38dd38b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 29774
+      },
+      "writtenOn": "2025-07-16T22:13:12Z",
+      "side": 1,
+      "message": "It\u0027s under review (https://android-review.git.corp.google.com/c/platform/external/avb/+/3698189). I assume it will get approved soon and then roll. IIRC we have an autoroller for this, so it should come in automagically, right?",
+      "parentUuid": "98f70850_c19dd4f9",
+      "revId": "ca7642716fd4da6eef05e9e8b275092780f4f1b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
