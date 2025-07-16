@@ -33,6 +33,24 @@
       "message": "This is fine for an immediate fix but we should also fix the problem upstream and then remove this. Is there a bug for the follow-up? +dpursell FYI",
       "revId": "d1b76d641846dc293fc7b308d750c3d7cf9ff24f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b388375e_2e1b97b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 29774
+      },
+      "writtenOn": "2025-07-16T16:01:32Z",
+      "side": 1,
+      "message": "I beleve we have one b/432038197, and I can ad a TODO referencing it.\n\nUpstream fix: https://android-review.git.corp.google.com/c/platform/external/avb/+/3698189",
+      "parentUuid": "19769b90_b90ce18f",
+      "revId": "d1b76d641846dc293fc7b308d750c3d7cf9ff24f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
